@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://ctqp45rte637p"]
+
+[ext_resource type="Script" uid="uid://c82rgmblyhcu3" path="res://Scripts/Car.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dwrmry511oynp" path="res://Resources/MuscleBuggy_Stats.tres" id="2_8tfcp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(2, 1, 4)
+
+[node name="Interceptor" type="VehicleBody3D"]
+mass = 1800.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -1.5, 0)
+can_sleep = false
+angular_damp = 5.0
+script = ExtResource("1_script")
+vehicle_config = ExtResource("2_8tfcp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.09, 0, 0, 0, 1.09, 0, 0, 0, 1.09, 0, 0, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="WheelFrontLeft" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.5, 1.5)
+use_as_steering = true
+wheel_radius = 0.6
+suspension_travel = 0.5
+suspension_stiffness = 80.0
+damping_compression = 0.8
+
+[node name="WheelFrontRight" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.5, 1.5)
+use_as_steering = true
+wheel_radius = 0.6
+suspension_travel = 0.5
+suspension_stiffness = 80.0
+damping_compression = 0.8
+
+[node name="WheelRearLeft" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.5, -1.2026966)
+use_as_traction = true
+wheel_radius = 0.6
+suspension_travel = 0.5
+suspension_stiffness = 80.0
+damping_relaxation = 0.5
+
+[node name="WheelRearRight" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.5, -1.2026966)
+use_as_traction = true
+wheel_radius = 0.6
+suspension_travel = 0.5
+suspension_stiffness = 80.0
+damping_relaxation = 0.5
+
+[node name="DebugReadout" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 46.0
+text = "RPM: 0 | Torque: 0"
+
+[node name="CargoMount" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DevT_VehicleData" load_steps=3 format=3 uid="uid://deqjn1ap1c02u"]
+
+[ext_resource type="PackedScene" uid="uid://bxxrdatpo0g3i" path="res://Resources/Electric_Tricycle_Tru_1203045941_texture.glb" id="1_040nw"]
+[ext_resource type="Script" uid="uid://qw2vd87crth1" path="res://Scripts/DevT_VehicleData.gd" id="1_hmu57"]
+
+[resource]
+script = ExtResource("1_hmu57")
+chassis_mesh = ExtResource("1_040nw")
+mesh_rotation_y = -90.0
+mesh_scale = 1.7

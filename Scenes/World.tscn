@@ -1,0 +1,59 @@
+[gd_scene load_steps=12 format=3 uid="uid://ymuycm47n4c3"]
+
+[ext_resource type="Script" uid="uid://bxlm3weieswtt" path="res://Scripts/World.gd" id="1_5nsto"]
+[ext_resource type="PackedScene" uid="uid://ctqp45rte637p" path="res://Scenes/Car.tscn" id="2_gjpho"]
+[ext_resource type="Script" uid="uid://d31kadghaidi0" path="res://Scripts/CameraFollow.gd" id="3_p70al"]
+[ext_resource type="Script" uid="uid://cvy0dbd3eugj" path="res://Scripts/Landmarks.gd" id="4_landmarks"]
+[ext_resource type="PackedScene" path="res://Scenes/HUD.tscn" id="5_hud"]
+[ext_resource type="Script" uid="uid://crq665hcfjorm" path="res://Scripts/MissionManager.gd" id="6_mission"]
+[ext_resource type="Script" uid="uid://c0di25qcpx7ue" path="res://Scripts/TerrainManager.gd" id="7_terrain"]
+[ext_resource type="PackedScene" path="res://Scenes/DevT_LiveTuner.tscn" id="8_q2d71"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.6, 0.4, 0.2, 1)
+sky_horizon_color = Color(0.7, 0.5, 0.3, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
+volumetric_fog_albedo = Color(0.9, 0.6, 0.3, 1)
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_5nsto")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Interceptor" parent="." instance=ExtResource("2_gjpho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+mass = 2000.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 4, 6)
+script = ExtResource("3_p70al")
+target_path = NodePath("../Interceptor")
+
+[node name="Landmarks" type="Node3D" parent="."]
+script = ExtResource("4_landmarks")
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="MissionManager" type="Node" parent="."]
+script = ExtResource("6_mission")
+
+[node name="TerrainManager" type="Node" parent="."]
+script = ExtResource("7_terrain")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(10000, 0, 0, 0, 1, 0, 0, 0, 10000, 0, -50, 0)
+
+[node name="DevT_LiveTuner" parent="." instance=ExtResource("8_q2d71")]

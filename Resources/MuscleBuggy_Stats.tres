@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DevT_VehicleData" load_steps=3 format=3 uid="uid://dwrmry511oynp"]
+
+[ext_resource type="PackedScene" uid="uid://c8p6jwf3qhpg7" path="res://Assets/Vehicles/MuscleBuggy.glb" id="1_1ph4y"]
+[ext_resource type="Script" uid="uid://qw2vd87crth1" path="res://Scripts/DevT_VehicleData.gd" id="1_tfwn8"]
+
+[resource]
+script = ExtResource("1_tfwn8")
+chassis_mesh = ExtResource("1_1ph4y")
+mesh_rotation_y = -90.0
+mesh_scale = 2.1
+mass = 2000.0
+engine_torque = 8000.0
+front_suspension_stiffness = 100.0
+rear_suspension_stiffness = 40.0
+center_of_mass_y = -1.0
+front_wheel_pos = Vector3(1, 0.5, -1.5)
+rear_wheel_pos = Vector3(1, 0.5, 1.5)
+metadata/_custom_type_script = "uid://qw2vd87crth1"

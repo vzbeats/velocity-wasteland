@@ -1,0 +1,41 @@
+[gd_scene load_steps=10 format=3 uid="uid://c2fraek6wcgas"]
+
+[ext_resource type="Script" uid="uid://ctmhtn1v516lt" path="res://Scripts/Chunk.gd" id="1_chunk"]
+[ext_resource type="Texture2D" uid="uid://cpgwaawdtxb3s" path="res://Assets/Textures/Sand/Ground097_2K-JPG/Ground097_2K-JPG_Color.jpg" id="2_s4dpr"]
+[ext_resource type="Texture2D" uid="uid://c5jq2p6txtvwm" path="res://Assets/Textures/Sand/Ground097_2K-JPG/Ground097_2K-JPG_NormalGL.jpg" id="3_23xpv"]
+[ext_resource type="Texture2D" uid="uid://cgslqytj8n2p8" path="res://Assets/Textures/Sand/Ground097_2K-JPG/Ground097_2K-JPG_Roughness.jpg" id="4_bue0u"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1"]
+friction = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_64eix"]
+albedo_texture = ExtResource("2_s4dpr")
+roughness_texture = ExtResource("4_bue0u")
+normal_enabled = true
+normal_texture = ExtResource("3_23xpv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Rock"]
+albedo_color = Color(0.4, 0.4, 0.4, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_Rock"]
+material = SubResource("StandardMaterial3D_Rock")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="MultiMesh" id="MultiMesh_1"]
+transform_format = 1
+mesh = SubResource("SphereMesh_Rock")
+
+[node name="Chunk" type="StaticBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_1")
+script = ExtResource("1_chunk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_64eix")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="Rocks" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_1")
